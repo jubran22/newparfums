@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #0a1628;
+    --primary-light: #1a2d4a;
+    --accent: #d4af37;
+    --accent-light: #f0d878;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    color: #1a1a2e;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Noto Sans Arabic', 'Open Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-accent to-accent-light text-primary font-bold text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-transparent text-white font-semibold text-sm uppercase tracking-wider rounded-full border border-white/20 backdrop-blur-sm transition-all duration-300 hover:border-accent hover:text-accent;
+  }
+
+  .section-label {
+    @apply inline-block px-5 py-1.5 bg-accent/10 border border-accent/30 rounded-full text-xs font-semibold uppercase tracking-widest text-accent;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent;
+  }
+
+  .bg-dark-gradient {
+    @apply bg-gradient-to-br from-primary via-primary-light to-primary;
+  }
+}
